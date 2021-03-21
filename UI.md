@@ -35,3 +35,13 @@ They are then integrated via the `script_foot` variable (the Twig `raw` filter r
 ```html
 {{ script_foot | raw }}
 ```
+## Ajax sample
+
+The `getHref` method transforms a tags with a `data-target` attribute into requests performed via ajax. The `listenerOn` attribute allows all future links in the `body` of the page to be transformed.
+
+```php
+public function initialize() {
+	parent::initialize();
+	$this->jquery->getHref('a[data-target]','',['listenerOn'=>'body']);
+}
+```
