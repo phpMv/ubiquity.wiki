@@ -110,7 +110,7 @@ If Ajax is not requested, the main method is called, passing it the contents of 
 public function ajax(){
 	$datas=['message'=>'This is an ajax message'];
 	if(!URequest::isAjax()){
-		$this->getView()->setVar('content',$this->loadDefaultView($datas,true));
+		$this->getView()->setVar('outlet',$this->loadDefaultView($datas,true));
 		$this->index();
 		return ;
 	}
