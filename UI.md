@@ -103,6 +103,7 @@ We add to the main view an `outlet` variable which will be able to display gener
 ```
 
 Modification of the Ajax action :
+
 If Ajax is not requested, the main method is called, passing it the contents of the Ajax action in the `outlet` variable:
 
 ```php
