@@ -58,6 +58,10 @@ public function initialize() {
 {{ script_foot|raw }}
 ```
 
+
+![image](https://user-images.githubusercontent.com/2511052/113032160-d3852000-918f-11eb-96ca-74eb9cd8ec7e.png)
+
+
 Action requested by the ajax link in example:
 ```php
 #[Route('ajax',name:'ajax')]
@@ -74,4 +78,14 @@ The associated view:
     {{ message }}
 </div>
 ```
+
+![image](https://user-images.githubusercontent.com/2511052/113032320-07f8dc00-9190-11eb-9468-8da41118351e.png)
+
+## Ajax and the page refresh issue
+
+f the user refreshes the page, Ajax is no longer requested, and only the Ajax part of the page will be refreshed and displayed. 
+This problem needs to be solved, so that the navigation with or without Ajax leads to the same result.
+The solution is to modify the display of the Ajax action:
+If Ajax is not requested, we call the previous action, which provided the context of the page, and we ask it to display the content of the Ajax action, returned in a string.
+
 
