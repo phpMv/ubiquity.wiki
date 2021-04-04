@@ -83,7 +83,7 @@ The associated view:
 
 ## Ajax and the page refresh issue
 
-f the user refreshes the page, Ajax is no longer requested, and only the Ajax part of the page will be refreshed and displayed. 
+If the user refreshes the page, Ajax is no longer requested, and only the Ajax part of the page will be refreshed and displayed. 
 This problem needs to be solved, so that the navigation with or without Ajax leads to the same result.
 The solution is to modify the display of the Ajax action:
 If Ajax is not requested, we call the previous action, which provided the context of the page, and we ask it to display the content of the Ajax action, returned in a string.
@@ -123,7 +123,7 @@ With or without Ajax, the result of the `/ajax` request is now always the same.
 
 ## Ajax Post form sample
 
-The `postFormAction` transform the submission of the `form` tags with a `data-target` attribute into requests performed via ajax. The `listenerOn` attribute allows all future links in the `body` of the page to be transformed.
+The `postFormAction` transform the submission of the `form` tags with a `data-target` attribute into requests performed via ajax. The `listenerOn` attribute allows all future form in the `body` of the page to be transformed.
 
 The `data-target` attribute defines the target of ajax requests. It defines the zone of the page in which the response will be displayed.
 These forms must also set the action attribute.
@@ -135,4 +135,34 @@ public function initialize() {
 	    $this->jquery->postFormAction('form[data-target]','',['listenerOn'=>'body']);
         }
 }
+```
+
+A form sample
+
+**MyFormController/form.html**
+```html
+<form class="ui form" action='{{ path("main.submit") }}' method="post" id="frm" data-target="#response">
+    <div class="ui input">
+        <input name="firstname" id="firstname" type="text" placeholder="Enter your firstname">
+    </div>
+    <input class="ui button" type="submit" value="Validate">
+</form>
+<div id="response">Response</div>
+{{ script_foot | raw }}
+```
+
+Loaded by an action in the controller:
+```php
+	#[Route(path: "/form",name: "main.form")]
+	public function form(){
+		$this->jquery->renderView('MyFormController/form.html');
+	}
+```
+
+The action for the form submiting:
+```php
+	#[Route(path: "form/submit",name: "main.submit")]
+	public function submit(){
+		var_dump($_POST);
+	}
 ```
