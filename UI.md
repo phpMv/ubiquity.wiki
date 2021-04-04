@@ -35,9 +35,9 @@ They are then integrated via the `script_foot` variable (the Twig `raw` filter r
 ```html
 {{ script_foot | raw }}
 ```
-## Ajax sample
+## Ajax Get sample
 
-The `getHref` method transforms a tags with a `data-target` attribute into requests performed via ajax. The `listenerOn` attribute allows all future links in the `body` of the page to be transformed.
+The `getHref` method transforms the click on `a` tags with a `data-target` attribute into requests performed via ajax. The `listenerOn` attribute allows all future links in the `body` of the page to be transformed.
 
 The `data-target` attribute defines the target of ajax requests. It defines the zone of the page in which the response will be displayed.
 
@@ -120,3 +120,19 @@ public function ajax(){
 ```
 
 With or without Ajax, the result of the `/ajax` request is now always the same.
+
+## Ajax Post form sample
+
+The `postFormAction` transform the submission of the `form` tags with a `data-target` attribute into requests performed via ajax. The `listenerOn` attribute allows all future links in the `body` of the page to be transformed.
+
+The `data-target` attribute defines the target of ajax requests. It defines the zone of the page in which the response will be displayed.
+These forms must also set the action attribute.
+
+```php
+public function initialize() {
+	parent::initialize();
+        if(! URequest::isAjax()){
+	    $this->jquery->postFormAction('form[data-target]','',['listenerOn'=>'body']);
+        }
+}
+```
